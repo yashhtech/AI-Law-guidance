@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Law Application - Login & Signup</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background-color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .container {
+      background: #ffffff;
+      box-shadow: 0 0 20px rgba(0,0,0,0.1);
+      border-radius: 20px;
+      overflow: hidden;
+      width: 800px;
+      max-width: 100%;
+      display: flex;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    .form-container {
+      padding: 50px;
+      flex: 1;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    input {
+      padding: 12px;
+      margin-bottom: 20px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      transition: 0.3s;
+    }
+
+    input:focus {
+      border-color: #2c3e50;
+      outline: none;
+    }
+
+    button {
+      padding: 12px;
+      background-color: #2c3e50;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    button:hover {
+      background-color: #34495e;
+    }
+
+    .toggle {
+      text-align: center;
+      margin-top: 15px;
+      color: #2c3e50;
+      cursor: pointer;
+    }
+
+    .images-container {
+      flex: 1;
+      background: linear-gradient(to bottom right, #e0f7fa, #ffffff);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      
+    }
+
+    .images-container img {
+      max-width: 200px;
+      margin: 10px;
+      transition: transform 0.3s;
+    }
+
+    .images-container img:hover {
+      transform: scale(1.1);
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="images-container">
+      <img src="ashok.png" alt="Ashoka Stambh">
+      <!-- <img src="baba.png" alt="B.R. Ambedkar"> -->
+    </div>
+    <div class="form-container">
+      <form id="authForm">
+        <h2 id="formTitle">Login</h2>
+
+        <input type="text" id="loginname" placeholder="Username" required>
+        <input type="password" id="loginpass" placeholder="Password" required>
+        <button type="submit" value="login" onclick="return login()">Submit</button>
+        <p class="toggle" onclick="toggleForm()">Don't have an account? Signup</p>
+      </form>
+    </div>
+  </div>
+
+  <script>
+
+    let login=()=>{
+   
+   let loginname=document.querySelector("#loginname").value
+   let loginpass=document.querySelector("#loginpass").value
+
+
+   let localname=localStorage.getItem("Name")
+   let localpass=localStorage.getItem("Password")
+
+   if(loginname==localname && localpass==loginpass){
+      
+      location.href="index.html"
+      return false
+
+   }
+   else{
+    alert("please enter correct username and password")
+   }
+   return false
+
+  
+}
+    let isLogin = true;
+
+    function toggleForm() {
+      isLogin = !isLogin;
+      const formTitle = document.getElementById('formTitle');
+      const toggleText = document.querySelector('.toggle');
+      const button = document.querySelector('button');
+
+      if (isLogin) {
+        formTitle.innerText = 'Login';
+        toggleText.innerText = "Don't have an account? Signup";
+        button.innerText = 'Login';
+      } else {
+        // formTitle.innerText = 'Signup';
+        // toggleText.innerText = "Already have an account? Login";
+        // button.innerText = 'Signup';/
+        location.href="localsignup.html"
+      }
+    }
+
+    document.getElementById('authForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+      // alert(`${isLogin ? 'Logging in' : 'Signing up'} as ${username}`);
+      location.href="index.html"
+     });
+
+    
+
+
+  </script>
+</body>
+</html>

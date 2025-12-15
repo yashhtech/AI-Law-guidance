@@ -1,0 +1,14 @@
+{
+	"folders": [
+		{
+			"path": ".."
+		},
+		{
+			"path": "../../AJAYRAJ"
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "law.pbl (3)",
+		"files.autoSave": "afterDelay"
+	}
+}

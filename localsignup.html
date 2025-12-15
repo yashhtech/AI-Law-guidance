@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Law Application - Login & Signup</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background-color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .container {
+      background: #ffffff;
+      box-shadow: 0 0 20px rgba(0,0,0,0.1);
+      border-radius: 20px;
+      overflow: hidden;
+      width: 800px;
+      max-width: 100%;
+      display: flex;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    .form-container {
+      padding: 50px;
+      flex: 1;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    input {
+      padding: 12px;
+      margin-bottom: 20px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      transition: 0.3s;
+    }
+
+    input:focus {
+      border-color: #2c3e50;
+      outline: none;
+    }
+
+    button {
+      padding: 12px;
+      background-color: #2c3e50;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    button:hover {
+      background-color: #34495e;
+    }
+
+    .toggle {
+      text-align: center;
+      margin-top: 15px;
+      color: #2c3e50;
+      cursor: pointer;
+    }
+
+    .images-container {
+      flex: 1;
+      background: linear-gradient(to bottom right, #e0f7fa, #ffffff);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      
+    }
+
+    .images-container img {
+      max-width: 200px;
+      margin: 10px;
+      transition: transform 0.3s;
+    }
+
+    .images-container img:hover {
+      transform: scale(1.1);
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="images-container">
+      <img src="ashok.png" alt="Ashoka Stambh">
+      <!-- <img src="baba.png" alt="B.R. Ambedkar"> -->
+    </div>
+    <div class="form-container">
+      <form id="authForm">
+        <h2 id="formTitle">signup</h2>
+        <p id="errname"></p>
+        &ensp; ENTER NAME <input type="text" id="sinname">
+        <p id="erremail"></p>
+        &ensp; ENTER EMAIL <input type="text" id="sinemail">
+        <p id="errphone"></p>
+        &ensp; ENTER PHONE NUMBER <input type="text" id="sinphone">
+        <p id="errpass"></p>
+        &ensp; ENTER PASSWORD <input type="text" id="sinpass">
+        <p id="errcpass"></p>
+        &ensp; ENTER CONFIRM PASSWORD <input type="text" id="sincpass"> <br> <br>
+        <p class="toggle" onclick="toggleForm()">Don't have an account? Signup</p>
+      <button type="submit" value="signup" onclick="return signup()" id="button"> SIGN UP</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    let isLogin = true;
+
+    function toggleForm() {
+      isLogin = !isLogin;
+      const formTitle = document.getElementById('formTitle');
+      const toggleText = document.querySelector('.toggle');
+      const button = document.querySelector('button');
+
+      if (isLogin) {
+        // formTitle.innerText = 'Login';
+        // toggleText.innerText = "Don't have an account? Signup";
+        // button.innerText = 'Login';
+        location.href="locallogin.html"
+      } else {
+        formTitle.innerText = 'Signup';
+        toggleText.innerText = "Already have an account? Login";
+        button.innerText = 'Signup';
+      }
+    }
+
+    document.getElementById('authForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+      alert(`${isLogin ? 'Logging in' : 'Signing up'} as ${username}`);
+    });
+
+    let signup=()=>{
+
+      let inpname= document.querySelector("#sinname").value
+      let inpemail= document.querySelector("#sinemail").value
+      let inpphone= document.querySelector("#sinphone").value
+      let inppass= document.querySelector("#sinpass").value
+      let inpcpass= document.querySelector("#sincpass").value
+
+
+      let erremail=document.querySelector("#erremail")
+
+
+      
+        if(inpname=="") {
+        document.querySelector("#errname").innerHTML="please enter name"
+        return false
+        }
+
+
+          
+        if(inpemail=="") {
+          document.querySelector("#erremail").innerHTML="please enter email"
+          return false
+        }  
+        else if(!(inpemail.includes("@") && inpemail.includes("gmail.com"))){
+          document.querySelector("#erremail").innerHTML="please enter correct email"
+          return false
+        }
+
+
+
+
+         if(inpphone==""){
+          document.querySelector("#errphone").innerHTML="please enter phone number"
+          return false
+         }
+         else if(isNaN(inpphone)){
+          document.querySelector("#errphone").innerHTML="please enter number"
+          return false
+         }
+         else if(inpphone.length != 10 ){
+          document.querySelector("#errphone").innerHTML="please enter 10 digit"
+          return false
+         }
+
+
+
+         if(inppass==""){
+          document.querySelector("#errpass").innerHTML="please enter password"
+          return false
+         }
+        
+
+
+
+        if(inpcpass==""){
+          document.querySelector("#errcpass").innerHTML="please enter password"
+          return false
+         }
+         else if(inpcpass!=inppass){
+          document.querySelector("#errcpass").innerHTML="password does not match"
+          return false
+         }
+
+         localStorage.setItem("Name",inpname)
+         localStorage.setItem("Email",inpemail)
+         localStorage.setItem("Phone Number",inpphone)
+         localStorage.setItem("Password",inppass)
+         localStorage.setItem("Confirm Password",inpcpass)
+
+         location.href="locallogin.html"
+         return false
+
+}
+  </script>
+</body>
+</html>
